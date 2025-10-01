@@ -1,0 +1,14 @@
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: monitoring-dashboard
+  labels:
+    app: monitoring-dashboard
+spec:
+  selector:
+    matchLabels:
+      app: monitoring-dashboard
+  endpoints:
+  - port: http
+    path: /metrics
+    interval: 30s
